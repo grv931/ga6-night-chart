@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<title>GA6 Night Chart — live watcher status</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --green:#3fb950; --amber:#d29922; --blue:#58a6ff; --red:#f85149;
+    --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  h1{font-size:20px;margin:0;font-weight:600}
+  h1 span{color:var(--muted);font-weight:400}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:18px}
+  .status-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .pill{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
+        padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#0d1117}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+  .pill.idle .dot{background:var(--blue);animation:pulse 2s infinite}
+  .pill.open{border-color:var(--green)} .pill.open .dot{background:var(--green);animation:pulse 1s infinite}
+  .pill.done{border-color:var(--green)} .pill.done .dot{background:var(--green)}
+  .pill.err{border-color:var(--red)} .pill.err .dot{background:var(--red)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}
+  .kv div{background:#0d1117;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .kv dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 3px}
+  .kv dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums;word-break:break-word}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+  button,.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:1px solid var(--line);
+        background:#21262d;color:var(--text);padding:9px 16px;text-decoration:none;display:inline-block}
+  button:hover,.btn:hover{background:#30363d;border-color:#8b949e}
+  button.primary{background:#238636;border-color:#2ea043;color:#fff}
+  button.primary:hover{background:#2ea043}
+  .hint{color:var(--muted);font-size:13px}
+  #logwrap{margin-top:20px;display:none}
+  #logwrap.show{display:block}
+  .logbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .logbar h2{font-size:14px;margin:0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  #log{max-height:60vh;overflow:auto;background:#010409;border:1px solid var(--line);border-radius:10px;
+       padding:14px;margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre-wrap;
+       word-break:break-word;color:#c9d1d9}
+  #log .lt{color:#7ee787}
+  .foot{margin-top:26px;color:var(--muted);font-size:12.5px}
+  .foot a{color:var(--blue)}
+  .err{color:var(--red)}
+</style>
+<style>
+  .pill.paused{border-color:var(--amber)} .pill.paused .dot{background:var(--amber)}
+  .grid2{display:grid;grid-template-columns:1fr;gap:0}
+  .kill{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .kill h2,.feed h2{font-size:14px;margin:0;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .kstate{font-size:17px;font-weight:700;margin-top:6px}
+  .kstate.on{color:var(--amber)} .kstate.off{color:var(--green)}
+  button.danger{background:#da3633;border-color:#f85149;color:#fff;font-size:16px;padding:12px 22px}
+  button.danger:hover{background:#f85149}
+  button.resume{background:#238636;border-color:#2ea043;color:#fff;font-size:16px;padding:12px 22px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .tok{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .tok input[type=password]{flex:1;min-width:240px;background:#0d1117;color:var(--text);border:1px solid var(--line);
+        border-radius:8px;padding:9px 12px;font:inherit;font-family:var(--mono);font-size:13px}
+  details summary{cursor:pointer;color:var(--blue);margin-top:12px}
+  .feedbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  #events{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  #events li{background:#0d1117;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:9px 12px}
+  #events li.success{border-left-color:var(--green)} #events li.warn{border-left-color:var(--amber)}
+  #events li.error{border-left-color:var(--red)}
+  #events .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+  #events .host{font-family:var(--mono)}
+  #events .txt{margin-top:2px}
+  .ok{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GA6 Night Chart <span>· unattended watcher</span></h1>
+    <a class="btn" id="actionsLink" target="_blank" rel="noopener">GitHub Actions</a>
+  </header>
+
+  <section class="card">
+    <div class="status-row">
+      <span class="pill idle" id="pill"><span class="dot"></span><span id="pillText">Loading…</span></span>
+      <span class="hint">checks the chart status every <strong>30&nbsp;seconds</strong> · this page's status + log are republished every few minutes</span>
+    </div>
+
+    <dl class="kv">
+      <div><dt>Last check (UTC)</dt><dd id="lastUtc">—</dd></div>
+      <div><dt>Last check (your time)</dt><dd id="lastLocal">—</dd></div>
+      <div><dt>Ago</dt><dd id="ago">—</dd></div>
+      <div><dt>Score</dt><dd id="score">—</dd></div>
+      <div><dt>Report</dt><dd><a id="reportLink" href="#" target="_blank" rel="noopener">report.json</a></dd></div>
+    </dl>
+
+    <div class="actions">
+      <button class="primary" id="logBtn" aria-expanded="false" aria-controls="logwrap">View log</button>
+      <button id="refreshBtn">Refresh now</button>
+      <span class="hint" id="note"></span>
+    </div>
+
+    <div id="logwrap">
+      <div class="logbar">
+        <h2>Activity log (all lines, newest last)</h2>
+        <div>
+          <a class="btn" id="rawLink" href="logs.txt" target="_blank" rel="noopener">Open raw</a>
+          <a class="btn" id="dlLink" href="logs.txt" download="ga6-logs.txt">Download</a>
+        </div>
+      </div>
+      <pre id="log">Loading log…</pre>
+    </div>
+  </section>
+
+  <section class="card kill" id="killCard">
+    <div>
+      <h2>Kill switch</h2>
+      <div class="kstate" id="kstate">Loading…</div>
+      <div class="hint" id="kmeta">Pauses both watchers (AWS server and the GitHub backup) within ~30 seconds: no checks, no submissions. Fully reversible.</div>
+    </div>
+    <div>
+      <button class="danger" id="killBtn" disabled>⏸ Pause watcher</button>
+    </div>
+    <div style="flex-basis:100%">
+      <details id="tokDetails">
+        <summary id="tokSummary">Connect GitHub to use the kill switch</summary>
+        <p class="hint">Create a <strong>fine-grained token</strong> at GitHub → Settings → Developer settings → Personal access tokens →
+          Fine-grained: <em>Only select repositories</em> = <code>ga6-night-chart</code>, permission <em>Contents: Read and write</em>.
+          The token stays in this browser and is sent only to api.github.com.</p>
+        <div class="tok">
+          <input type="password" id="tokInput" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+          <label class="hint"><input type="checkbox" id="tokRemember"> remember on this device</label>
+          <button id="tokSave">Connect</button>
+          <button id="tokForget">Disconnect</button>
+        </div>
+        <p class="hint" id="tokMsg"></p>
+      </details>
+    </div>
+  </section>
+
+  <section class="card feed">
+    <div class="feedbar">
+      <h2>Notifications</h2>
+      <div>
+        <button id="notifBtn">🔔 Enable alerts</button>
+        <button id="testBtn">Test alert</button>
+      </div>
+    </div>
+    <p class="hint" id="notifHint">Alerts pop up (with a beep) while this page is open in any tab — keep it open overnight. Events: chart opened, submitted + score, errors, kill switch, backup takeover.</p>
+    <ul id="events"><li class="hint">Loading…</li></ul>
+  </section>
+
+  <p class="foot">
+    Primary watcher: an AWS server (systemd service, checks every 30&nbsp;s). Backup: GitHub Actions, which only starts checking
+    if the server goes quiet for 15 minutes. When the chart opens the agent reads it in headless Chromium, publishes
+    <a href="report.json" target="_blank" rel="noopener">report.json</a> and submits it.
+    <span id="footStatus"></span>
+  </p>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

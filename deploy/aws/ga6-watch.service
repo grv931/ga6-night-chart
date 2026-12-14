@@ -1,0 +1,21 @@
+[Unit]
+Description=GA6 night-chart watcher (polls every 30 s until GA6 closes)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ga6-night-chart
+EnvironmentFile=/home/ubuntu/ga6-night-chart.env
+# poll until 21 Dec 00:30 IST (GA6 closes 20 Dec 23:59:59 IST); a clean exit after that stays stopped
+ExecStart=/bin/bash -c "export POLL_SECONDS=$$(( $$(date -d \"2026-12-21 00:30 +0530\" +%%s) - $$(date +%%s) )); [ $$POLL_SECONDS -gt 0 ] || exit 0; exec .venv/bin/python -u dump_chart.py"
+Restart=on-failure
+RestartSec=30
+MemoryMax=700M
+OOMScoreAdjust=500
+StandardOutput=append:/home/ubuntu/ga6-night-chart.out
+StandardError=append:/home/ubuntu/ga6-night-chart.out
+
+[Install]
+WantedBy=multi-user.target
