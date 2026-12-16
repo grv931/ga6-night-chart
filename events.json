@@ -80,43 +80,11 @@
   "text": "Attempt 5/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
  },
  {
-  "id": "1797457131575-aws",
-  "t": "2026-12-16T21:38:51Z",
-  "host": "aws",
+  "id": "1797461172750-actions",
+  "t": "2026-12-16T22:46:12Z",
+  "host": "actions",
   "level": "error",
   "kind": "attempt_failed",
   "text": "Attempt 6/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797457294167-aws",
-  "t": "2026-12-16T21:41:34Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_failed",
-  "text": "Attempt 7/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797457369999-aws",
-  "t": "2026-12-16T21:42:49Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_failed",
-  "text": "Attempt 8/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797457402307-aws",
-  "t": "2026-12-16T21:43:22Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_cap",
-  "text": "All 8 attempts used while the chart was open; still watching"
- },
- {
-  "id": "1797461008869-aws",
-  "t": "2026-12-16T22:43:28Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_cap",
-  "text": "All 8 attempts used while the chart was open; still watching"
  }
 ]
