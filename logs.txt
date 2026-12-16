@@ -6034,3 +6034,11 @@
 2026-12-16 21:25:36 no chart open
 2026-12-16 21:26:07 no chart open
 2026-12-16 21:26:37 no chart open
+2026-12-16 21:27:10 no chart open
+2026-12-16 21:27:40 no chart open
+2026-12-16 21:28:11 no chart open
+2026-12-16 21:28:41 no chart open
+2026-12-16 21:29:12 no chart open
+2026-12-16 21:29:42 no chart open
+2026-12-16 21:30:13 chart is OPEN (best so far 0, attempt 1/8)
+2026-12-16 21:30:13 EVENT [success] chart_open: Chart is OPEN — aws watcher is extracting and submitting now

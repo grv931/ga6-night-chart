@@ -22,5 +22,13 @@
   "level": "info",
   "kind": "started",
   "text": "Watcher started on aws: checking every 30s"
+ },
+ {
+  "id": "1797456613364-aws",
+  "t": "2026-12-16T21:30:13Z",
+  "host": "aws",
+  "level": "success",
+  "kind": "chart_open",
+  "text": "Chart is OPEN \u2014 aws watcher is extracting and submitting now"
  }
 ]
