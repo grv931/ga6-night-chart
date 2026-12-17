@@ -6190,3 +6190,14 @@
 2026-12-17 01:01:14 no chart open
 2026-12-17 01:01:44 no chart open
 2026-12-17 01:02:15 no chart open
+2026-12-17 01:02:48 no chart open
+2026-12-17 01:03:19 no chart open
+2026-12-17 01:03:49 no chart open
+2026-12-17 01:04:20 no chart open
+2026-12-17 01:04:50 no chart open
+2026-12-17 01:05:21 no chart open
+2026-12-17 01:05:51 no chart open
+2026-12-17 01:06:22 status error: RuntimeError status HTTP 500
+2026-12-17 01:06:52 status error: RuntimeError status HTTP 500
+2026-12-17 01:07:23 status error: RuntimeError status HTTP 500
+2026-12-17 01:07:23 EVENT [error] status_error: 3 status checks in a row failed (RuntimeError: status HTTP 500)

@@ -118,5 +118,13 @@
   "level": "error",
   "kind": "attempt_cap",
   "text": "All 8 attempts used while the chart was open; still watching"
+ },
+ {
+  "id": "1797469643445-aws",
+  "t": "2026-12-17T01:07:23Z",
+  "host": "aws",
+  "level": "error",
+  "kind": "status_error",
+  "text": "3 status checks in a row failed (RuntimeError: status HTTP 500)"
  }
 ]
