@@ -8433,3 +8433,11 @@
 2026-12-17 20:12:44 no chart open
 2026-12-17 20:13:15 chart is OPEN (best so far 0, attempt 1/8)
 2026-12-17 20:13:15 EVENT [success] chart_open: Chart is OPEN — aws watcher is extracting and submitting now
+2026-12-17 20:13:39 extraction incomplete (assignment='ENTIAL', 0/? dates); trying LLM fallback
+2026-12-17 20:13:40 openrouter fallback google/gemma-4-31b-it:free HTTP 429
+2026-12-17 20:13:40 openrouter fallback google/gemma-4-26b-a4b-it:free HTTP 429
+2026-12-17 20:14:03 openrouter (nvidia/nemotron-3.5-super-vl:free) fallback: no JSON in reply
+2026-12-17 20:15:42 gemini fallback: no usable values
+2026-12-17 20:15:43 gemini fallback gemini-2.5-flash HTTP 404
+2026-12-17 20:15:43 attempt failed: RuntimeError could not extract assignment/values (assignment='ENTIAL', dates=0)
+2026-12-17 20:15:43 EVENT [error] attempt_failed: Attempt 1/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)
