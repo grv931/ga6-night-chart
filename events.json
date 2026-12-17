@@ -166,5 +166,13 @@
   "level": "error",
   "kind": "attempt_failed",
   "text": "Attempt 2/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
+ },
+ {
+  "id": "1797538746479-aws",
+  "t": "2026-12-17T20:19:06Z",
+  "host": "aws",
+  "level": "error",
+  "kind": "attempt_failed",
+  "text": "Attempt 3/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
  }
 ]
