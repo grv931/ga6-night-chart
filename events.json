@@ -144,43 +144,11 @@
   "text": "Watcher started on aws: checking every 30s"
  },
  {
-  "id": "1797538395077-aws",
-  "t": "2026-12-17T20:13:15Z",
-  "host": "aws",
-  "level": "success",
-  "kind": "chart_open",
-  "text": "Chart is OPEN \u2014 aws watcher is extracting and submitting now"
- },
- {
-  "id": "1797538543272-aws",
-  "t": "2026-12-17T20:15:43Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_failed",
-  "text": "Attempt 1/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797538636833-aws",
-  "t": "2026-12-17T20:17:16Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_failed",
-  "text": "Attempt 2/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797538746479-aws",
-  "t": "2026-12-17T20:19:06Z",
-  "host": "aws",
-  "level": "error",
-  "kind": "attempt_failed",
-  "text": "Attempt 3/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
- },
- {
-  "id": "1797538780555-aws",
-  "t": "2026-12-17T20:19:40Z",
-  "host": "aws",
-  "level": "success",
-  "kind": "done",
-  "text": "Full mark recorded (score 1). Watcher stopped."
+  "id": "1797539696919-actions",
+  "t": "2026-12-17T20:34:56Z",
+  "host": "actions",
+  "level": "warn",
+  "kind": "takeover",
+  "text": "AWS watcher went quiet \u2014 GitHub Actions backup is now checking every 30s"
  }
 ]
