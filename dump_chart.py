@@ -32,6 +32,8 @@ GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-flash-latest").strip()
 CLAUDE_TOKEN = os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip()
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
+OPENROUTER_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "").strip()
 HOST = "actions" if os.environ.get("GITHUB_ACTIONS") else os.environ.get("WATCH_HOST", "aws")
 STANDBY = os.environ.get("STANDBY") == "1"
 STANDBY_STALE = int(os.environ.get("STANDBY_STALE", "900"))  # AWS commits every ~7.5 min
@@ -39,7 +41,7 @@ GH_API = os.environ.get("GH_API", "https://api.github.com").rstrip("/")
 GH_READ_TOKEN = (os.environ.get("GH_TOKEN") or os.environ.get("GH_PUSH_TOKEN") or "").strip()
 PUSH_TOKEN = os.environ.get("GH_PUSH_TOKEN", "").strip()
 # Mask secrets in the GitHub Actions run log only — never written to logs.txt
-for secret in (P.get("quizSign"), P.get("email"), GEMINI_KEY, CLAUDE_TOKEN):
+for secret in (P.get("quizSign"), P.get("email"), GEMINI_KEY, CLAUDE_TOKEN, OPENROUTER_KEY):
     if secret and os.environ.get("GITHUB_ACTIONS"):
         print(f"::add-mask::{secret}")
 
@@ -47,14 +49,14 @@ LOGFILE = os.path.join(HERE, "logs.txt")
 STATUSFILE = os.path.join(HERE, "status.json")
 LOG_MAX_LINES = 60000
 _log_writes = 0
-_SECRETS = [s for s in (P.get("quizSign"), P.get("email"), GEMINI_KEY, CLAUDE_TOKEN, GH_READ_TOKEN, PUSH_TOKEN,
+_SECRETS = [s for s in (P.get("quizSign"), P.get("email"), GEMINI_KEY, CLAUDE_TOKEN, OPENROUTER_KEY, GH_READ_TOKEN, PUSH_TOKEN,
                         urllib.parse.quote(P.get("quizSign", ""), safe=""),
                         urllib.parse.quote(P.get("email", ""), safe="")) if s and len(s) >= 6]
 _SECRETS.sort(key=len, reverse=True)
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+(@|%40)[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # token shapes that must never reach the public repo, whatever their value
 SECRETISH = re.compile(r"quizSign=[A-Za-z0-9.%+/=_-]{20,}|v2\.\d{8,}\.[A-Za-z0-9+/=%_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}"
-                       r"|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{10,}|AIza[0-9A-Za-z_-]{20,}"
+                       r"|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-or-v1-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,}"
                        r"|x-access-token:[A-Za-z0-9_]{20,}")
 
 
@@ -522,6 +524,54 @@ def claude_extract(dump, shots, partial, assignment_hint):
         return None
 
 
+def openrouter_extract(dump, shots, partial, assignment_hint):
+    """LLM fallback via OpenRouter free vision models. Never raises."""
+    if not OPENROUTER_KEY:
+        return None
+    prompt = llm_prompt(
+        dump, partial, assignment_hint,
+        "A screenshot of the rendered page is attached — read labels, tooltips and the page table from it.",
+    )
+    content = [{"type": "text", "text": prompt}]
+    if shots and len(shots[0]) < 8_000_000:
+        try:
+            b64 = base64.b64encode(shots[0]).decode()
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+        except Exception:
+            pass
+    models = list(dict.fromkeys(
+        m for m in [OPENROUTER_MODEL, "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free",
+                    "nvidia/nemotron-3.5-super-vl:free"] if m
+    ))
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_KEY}",
+        "HTTP-Referer": "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "ga6-night-chart"),
+        "X-Title": "ga6-night-chart",
+    }
+    for model in models:
+        body = {"model": model, "messages": [{"role": "user", "content": content}],
+                "temperature": 0, "max_tokens": 2048}
+        try:
+            code, raw = http_abs("POST", "https://openrouter.ai/api/v1/chat/completions", body, headers, timeout=120)
+        except Exception as e:
+            log(f"openrouter fallback {model} error:", type(e).__name__)
+            continue
+        if code != 200:
+            log(f"openrouter fallback {model} HTTP {code}")
+            continue
+        d = parse_json_safe(raw.decode("utf8", "ignore")) or {}
+        if "error" in d:
+            log(f"openrouter fallback {model} error:", str(d["error"].get("message", ""))[:160])
+            continue
+        msg = ((d.get("choices") or [{}])[0]).get("message", {}).get("content", "")
+        if isinstance(msg, list):
+            msg = "".join(p.get("text", "") for p in msg if isinstance(p, dict))
+        res = parse_llm_answer(str(msg), f"openrouter ({model})")
+        if res:
+            return res
+    return None
+
+
 def gemini_extract(dump, shots, partial, assignment_hint):
     """Optional fallback: ask Gemini to read the chart from the DOM dump + screenshot.
 
@@ -626,7 +676,9 @@ def extract():
     if need_llm:
         log(f"extraction incomplete (assignment={assignment!r}, "
             f"{len(values)}/{len(expected) if expected else '?'} dates); trying LLM fallback")
-        llm = claude_extract(dump, shots, values, assignment) or gemini_extract(dump, shots, values, assignment)
+        llm = (claude_extract(dump, shots, values, assignment)
+               or openrouter_extract(dump, shots, values, assignment)
+               or gemini_extract(dump, shots, values, assignment))
         if llm:
             merged = dict(llm.get("values", {}))
             merged.update(values)  # direct parsing wins on conflicts

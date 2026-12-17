@@ -44,6 +44,7 @@ jobs:
         env:
           GA6_QUERY: ${{ secrets.GA6_QUERY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           POLL_SECONDS: ${{ github.event.inputs.poll_seconds || '21000' }}
           CHECK_SECONDS: "30"
