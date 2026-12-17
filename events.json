@@ -174,5 +174,13 @@
   "level": "error",
   "kind": "attempt_failed",
   "text": "Attempt 3/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)"
+ },
+ {
+  "id": "1797538780555-aws",
+  "t": "2026-12-17T20:19:40Z",
+  "host": "aws",
+  "level": "success",
+  "kind": "done",
+  "text": "Full mark recorded (score 1). Watcher stopped."
  }
 ]

@@ -8459,3 +8459,5 @@
 2026-12-17 20:19:06 gemini fallback gemini-2.5-flash HTTP 404
 2026-12-17 20:19:06 attempt failed: RuntimeError could not extract assignment/values (assignment='ENTIAL', dates=0)
 2026-12-17 20:19:06 EVENT [error] attempt_failed: Attempt 3/8 failed: RuntimeError: could not extract assignment/values (assignment='ENTIAL', dates=0)
+2026-12-17 20:19:40 full mark already recorded - nothing to do
+2026-12-17 20:19:40 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
