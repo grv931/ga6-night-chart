@@ -1,0 +1,7 @@
+Reproducible extraction for GA6 'The chart without a CSV' (assignment 81a9f14110b6713010482382).
+Steps:
+1. Open /questionData in headless Chromium (Playwright) while the chart window is active.
+2. Read the Assignment ID from the page header.
+3. Click each date button (D01-D06 in Week 1, D07-D12 in Week 2) or read the embedded module point objects (each containing label, bucket, and an inline base64 PNG digit image).
+4. Decode/read the exact whole-dollar integer from each tooltip PNG image for D01-D12.
+5. Write report.json + extract.txt alongside README.md, commit, and submit the commit permalink.
