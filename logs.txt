@@ -11197,71 +11197,69 @@
 2026-12-18 16:57:41 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
 2026-12-18 16:57:44 full mark already recorded - nothing to do
 2026-12-18 16:57:44 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 16:58:41 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 16:58:41 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 16:58:43 full mark already recorded - nothing to do
-2026-12-18 16:58:43 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:00:51 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:00:51 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:00:54 full mark already recorded - nothing to do
-2026-12-18 17:00:54 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:02:57 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:02:57 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:03:01 full mark already recorded - nothing to do
-2026-12-18 17:03:01 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:04:19 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:04:19 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:04:23 full mark already recorded - nothing to do
-2026-12-18 17:04:23 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:05:36 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:05:36 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:05:40 full mark already recorded - nothing to do
-2026-12-18 17:05:40 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:07:05 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:07:05 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:07:08 full mark already recorded - nothing to do
-2026-12-18 17:07:08 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:09:04 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:09:04 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:09:07 full mark already recorded - nothing to do
-2026-12-18 17:09:07 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:10:26 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:10:26 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:10:29 full mark already recorded - nothing to do
-2026-12-18 17:10:29 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:12:16 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:12:16 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:12:19 full mark already recorded - nothing to do
-2026-12-18 17:12:19 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:14:09 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:14:10 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:14:12 full mark already recorded - nothing to do
-2026-12-18 17:14:12 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:15:28 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:15:28 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:15:32 full mark already recorded - nothing to do
-2026-12-18 17:15:32 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:16:47 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:16:47 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:16:50 full mark already recorded - nothing to do
-2026-12-18 17:16:50 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:18:39 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:18:39 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:18:43 full mark already recorded - nothing to do
-2026-12-18 17:18:43 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:20:33 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:20:34 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:20:37 full mark already recorded - nothing to do
-2026-12-18 17:20:37 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:21:53 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:21:53 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:21:56 full mark already recorded - nothing to do
-2026-12-18 17:21:56 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:23:59 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:24:00 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:24:02 full mark already recorded - nothing to do
-2026-12-18 17:24:02 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
-2026-12-18 17:26:04 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
-2026-12-18 17:26:04 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
-2026-12-18 17:26:07 full mark already recorded - nothing to do
-2026-12-18 17:26:07 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 16:59:51 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 16:59:51 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 16:59:54 full mark already recorded - nothing to do
+2026-12-18 16:59:54 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:02:15 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:02:15 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:02:18 full mark already recorded - nothing to do
+2026-12-18 17:02:18 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:03:42 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:03:42 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:03:45 full mark already recorded - nothing to do
+2026-12-18 17:03:45 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:04:54 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:04:54 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:04:58 full mark already recorded - nothing to do
+2026-12-18 17:04:58 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:06:22 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:06:22 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:06:26 full mark already recorded - nothing to do
+2026-12-18 17:06:26 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:07:44 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:07:45 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:07:49 full mark already recorded - nothing to do
+2026-12-18 17:07:49 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:09:43 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:09:43 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:09:47 full mark already recorded - nothing to do
+2026-12-18 17:09:47 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:11:37 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:11:37 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:11:41 full mark already recorded - nothing to do
+2026-12-18 17:11:41 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:12:52 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:12:52 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:12:55 full mark already recorded - nothing to do
+2026-12-18 17:12:55 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:14:49 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:14:49 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:14:53 full mark already recorded - nothing to do
+2026-12-18 17:14:53 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:16:09 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:16:09 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:16:12 full mark already recorded - nothing to do
+2026-12-18 17:16:12 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:18:02 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:18:02 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:18:05 full mark already recorded - nothing to do
+2026-12-18 17:18:05 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:19:50 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:19:50 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:19:53 full mark already recorded - nothing to do
+2026-12-18 17:19:53 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:21:14 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:21:14 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:21:17 full mark already recorded - nothing to do
+2026-12-18 17:21:17 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:23:13 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:23:13 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:23:16 full mark already recorded - nothing to do
+2026-12-18 17:23:16 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:25:17 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:25:17 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-18 17:25:20 full mark already recorded - nothing to do
+2026-12-18 17:25:20 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
+2026-12-18 17:26:45 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
+2026-12-18 17:26:45 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
