@@ -17616,3 +17616,5 @@
 2026-12-20 13:37:53 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
 2026-12-20 13:39:10 [actions] polling /night-chart-status every 30s for 21000s (standby while AWS is live)
 2026-12-20 13:39:10 EVENT [warn] takeover: AWS watcher went quiet — GitHub Actions backup is now checking every 30s
+2026-12-20 13:39:13 full mark already recorded - nothing to do
+2026-12-20 13:39:13 EVENT [success] done: Full mark recorded (score 1). Watcher stopped.
